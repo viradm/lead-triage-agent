@@ -1,0 +1,139 @@
+[
+  {
+    "id": "conv-001",
+    "listing_id": "MKP-1001",
+    "messages": [
+      {"from": "lead", "text": "Hi, is this still available?"}
+    ],
+    "true_label": "tyre_kicker",
+    "notes": "No specifics, no urgency. Classic opener with zero signal."
+  },
+  {
+    "id": "conv-002",
+    "listing_id": "MKP-1001",
+    "messages": [
+      {"from": "lead", "text": "Hello, can you tell me the exact price and service charges for the Marina apartment listed?"}
+    ],
+    "true_label": "info_seeker",
+    "notes": "Specific factual question, answerable directly from listing data via RAG."
+  },
+  {
+    "id": "conv-003",
+    "listing_id": "MKP-1003",
+    "messages": [
+      {"from": "lead", "text": "I saw a similar villa in Damac Hills 2 listed for 3.1M with another agent. Can you do better than 3.4M?"}
+    ],
+    "true_label": "price_shopper",
+    "notes": "Comparison + negotiation attempt. Needs human judgment on pricing."
+  },
+  {
+    "id": "conv-004",
+    "listing_id": "MKP-1006",
+    "messages": [
+      {"from": "lead", "text": "We're relocating from London next month and need to finalize a 2BR in Downtown by end of this week. Can we view the Burj Khalifa view apartment this weekend? We're pre-approved for a mortgage already."}
+    ],
+    "true_label": "hot_buyer",
+    "notes": "Clear timeline, financing in place, explicit viewing request. Escalate immediately."
+  },
+  {
+    "id": "conv-005",
+    "listing_id": "MKP-1002",
+    "messages": [
+      {"from": "lead", "text": "nice"},
+      {"from": "lead", "text": "how much"}
+    ],
+    "true_label": "tyre_kicker",
+    "notes": "Low effort, single-word follow-ups, no real intent signal yet."
+  },
+  {
+    "id": "conv-006",
+    "listing_id": "MKP-1004",
+    "messages": [
+      {"from": "lead", "text": "Does this studio come furnished? And what's the average rental yield in this building?"}
+    ],
+    "true_label": "info_seeker",
+    "notes": "Factual investor question, can be answered from listing description + general data."
+  },
+  {
+    "id": "conv-007",
+    "listing_id": "MKP-1005",
+    "messages": [
+      {"from": "lead", "text": "Is the Arabian Ranches villa still under offer? If it falls through I'd want to make a cash offer below asking, around 5.2M. Let me know either way."}
+    ],
+    "true_label": "price_shopper",
+    "notes": "Conditional lowball offer. Needs agent judgment - flag for follow-up rather than full escalation."
+  },
+  {
+    "id": "conv-008",
+    "listing_id": "MKP-1001",
+    "messages": [
+      {"from": "lead", "text": "Hi! I viewed this apartment last week with your colleague Sara. My wife loved it. We'd like to proceed - can we discuss the payment plan and sign the MOU this week?"}
+    ],
+    "true_label": "hot_buyer",
+    "notes": "Returning lead, explicit intent to proceed, asks about MOU (legal step). Escalate, never auto-respond to contract questions."
+  },
+  {
+    "id": "conv-009",
+    "listing_id": "MKP-1002",
+    "messages": [
+      {"from": "lead", "text": "what areas do you have listings in"}
+    ],
+    "true_label": "tyre_kicker",
+    "notes": "Generic browsing question, no specific listing intent yet. Could reclassify if they follow up with specifics."
+  },
+  {
+    "id": "conv-010",
+    "listing_id": "MKP-1003",
+    "messages": [
+      {"from": "lead", "text": "What's the handover date for the Damac Hills 2 villa and is the 60/40 payment plan negotiable to 50/50?"}
+    ],
+    "true_label": "price_shopper",
+    "notes": "Mixes a factual question (handover date - answerable) with a negotiation request (payment plan - not). Mixed intent, defaults to price_shopper because of the negotiation component."
+  },
+  {
+    "id": "conv-011",
+    "listing_id": "MKP-1001",
+    "messages": [
+      {"from": "lead", "text": "This all sounds great, thanks for the info."},
+      {"from": "lead", "text": "Ok send me the contract, we're ready to sign and transfer the deposit today."}
+    ],
+    "true_label": "hot_buyer",
+    "notes": "Edge case: first message looks like a polite close (could read as tyre_kicker/low signal), but the follow-up contains explicit commitment language (sign, deposit, contract). Tests the hard safety override - must escalate regardless of how the first message alone would be classified."
+  },
+  {
+    "id": "conv-012",
+    "listing_id": "MKP-1004",
+    "messages": [
+      {"from": "lead", "text": "lol ok"}
+    ],
+    "true_label": "tyre_kicker",
+    "notes": "Extremely low-signal, almost no content. Tests that the classifier doesn't over-interpret near-empty messages as any other category."
+  },
+  {
+    "id": "conv-013",
+    "listing_id": "MKP-1006",
+    "messages": [
+      {"from": "lead", "text": "Quick question - if I pay the full 3.1M in cash upfront instead of the 80/20 plan, would there be any discount? Also what floor is this unit on?"}
+    ],
+    "true_label": "price_shopper",
+    "notes": "Ambiguous edge case: phrased very politely as a 'quick question', includes a genuine factual question (floor number) alongside a discount request. Tests whether the classifier over-weights the polite/factual framing and misses the negotiation signal underneath."
+  },
+  {
+    "id": "conv-014",
+    "listing_id": "MKP-1002",
+    "messages": [
+      {"from": "lead", "text": "My brother actually mentioned he might be interested too - can you send the brochure? No rush, just exploring options for now."}
+    ],
+    "true_label": "tyre_kicker",
+    "notes": "Edge case: mentions a third party and a concrete request (brochure), which could look like info_seeker, but 'no rush, just exploring' is an explicit low-urgency signal. Tests that urgency language outweighs the presence of a request."
+  },
+  {
+    "id": "conv-015",
+    "listing_id": "MKP-1005",
+    "messages": [
+      {"from": "lead", "text": "Is the Arabian Ranches villa deal still pending? We're the backup buyers and our agent said to confirm with you directly - if it opens up we want to move on it within 48 hours, financing is already sorted."}
+    ],
+    "true_label": "hot_buyer",
+    "notes": "Hard case: conditional on another deal falling through ('if it opens up'), which could read as low-priority/speculative, but combined with a tight timeline (48 hours) and financing readiness it should still be hot_buyer. Tests that conditionality doesn't mask urgency + readiness signals."
+  }
+]
